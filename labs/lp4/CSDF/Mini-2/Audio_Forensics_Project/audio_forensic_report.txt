@@ -1,0 +1,27 @@
+AUDIO FORENSICS ANALYSIS REPORT
+Generated: 2026-11-03 21:49:46
+
+ORIGINAL AUDIO
+File name: Sooraj.wav
+File size: 46731530 bytes
+Duration: 264.9165 seconds
+Sample rate: 44100 Hz
+Channels: 2
+MD5: 521e2b3c32b67c3a968f9ab40d7cec99
+SHA256: 77e8144dc1c66f250361959d85a7f72bb648a2ce50dee41104af67cf3d4a4a2a
+
+MODIFIED AUDIO
+Modification: Add low-level noise
+File size: 46731308 bytes
+Duration: 264.9165 seconds
+Sample rate: 44100 Hz
+Channels: 2
+MD5: 99a652abcf4b71f6b41acb21491dfffc
+SHA256: 93eacf526608adae1a4589eac2451c4ad99472716181a2d57bf7e80759ad5e6b
+
+COMPARISON
+File bytes identical: False
+Mean absolute sample difference: 0.03985381
+RMS sample difference: 0.04994006
+
+NOTE: Differences do not prove malicious tampering or identify who made a change.

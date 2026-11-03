@@ -1,0 +1,24 @@
+
+DIGITAL IMAGE FORENSICS REPORT
+================================
+
+File Name: Photo from 2026-10-30 14-59-10.568583.jpeg
+File Size: 114612 bytes
+Image Format: JPEG
+Dimensions: 1280 x 720
+Color Mode: RGB
+
+MD5 HASH:
+2ae5ff124f0db1b6437a68d21a7823a1
+
+SHA-256 HASH:
+0a41d294618a3b21f2b7388059050562c587b819eaa240770df8b809059f95b8
+
+EXIF METADATA:
+Model: ACER HD User Facing (V4L2)
+Software: org.gnome.Snapshot
+DateTime: 2026:10:30 14:59:10
+ExifOffset: 128
+
+================================
+Analysis Completed Successfully.
