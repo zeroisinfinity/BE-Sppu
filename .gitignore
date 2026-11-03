@@ -1,0 +1,140 @@
+cat > .gitignore <<'EOF'
+# ==========================================
+# PYTHON AND VIRTUAL ENVIRONMENTS
+# ==========================================
+
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ==========================================
+# SELENIUM AND BROWSER TEMPORARY FILES
+# ==========================================
+
+geckodriver.log
+chromedriver.log
+selenium.log
+*.crdownload
+*.part
+
+# ==========================================
+# PHP AND COMPOSER
+# ==========================================
+
+/vendor/
+/composer.phar
+.phpunit.cache/
+.phpunit.result.cache
+.php-cs-fixer.cache
+
+# ==========================================
+# ENVIRONMENT AND SECRETS
+# ==========================================
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# ==========================================
+# LOGS AND TEMPORARY FILES
+# ==========================================
+
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# ==========================================
+# DATABASE TEMPORARY FILES
+# ==========================================
+
+*.sqlite
+*.sqlite3
+*.db
+*.sql.gz
+*.dump
+*.ibd
+*.ibdata
+*.err
+
+# Keep project SQL source files tracked.
+# Do not ignore database/*.sql
+
+# ==========================================
+# TEST OUTPUT AND GENERATED REPORTS
+# ==========================================
+
+/reports/
+/test-results/
+/playwright-report/
+/allure-results/
+/allure-report/
+
+# Keep test source files and documentation.
+
+# ==========================================
+# OPERATING SYSTEM FILES
+# ==========================================
+
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# EDITORS AND IDEs
+# ==========================================
+
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.iml
+*.sublime-workspace
+
+# ==========================================
+# NODE AND FRONTEND BUILD FILES
+# ==========================================
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+dist/
+build/
+.parcel-cache/
+.next/
+.nuxt/
+
+# ==========================================
+# COVERAGE AND GENERATED ARTIFACTS
+# ==========================================
+
+coverage/
+*.coverage
+*.prof
+*.py,cover
+EOF

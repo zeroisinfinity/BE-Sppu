@@ -1,0 +1,17 @@
+SELENIUM TEST REPORT - CampusFlow
+Executed on: 2026-11-03 23:05:00
+Total: 12  Passed: 12  Failed: 0
+
+ID    Result Test Case                                  Actual
+TC01  PASS   Valid registration                         Registration successful! Welcome, Rahul Patil. Your details passed validation.
+TC02  PASS   Empty name rejected                        Full name is required.
+TC03  PASS   Email without @ rejected                   Enter a valid email address.
+TC04  PASS   Incomplete email rejected                  Enter a valid email address.
+TC05  PASS   Negative age rejected                      Age must be a whole number between 1 and 100.
+TC06  PASS   Zero age rejected                          Age must be a whole number between 1 and 100.
+TC07  PASS   Age above 100 rejected                     Age must be a whole number between 1 and 100.
+TC08  PASS   Decimal age rejected                       Age must be a whole number between 1 and 100.
+TC09  PASS   7-character password rejected              Password must contain at least 8 characters.
+TC10  PASS   Password visibility toggle                 shown=True, hidden=True
+TC11  PASS   Reset clears form and message              fields_cleared=True, message=''
+TC12  PASS   Email error clears after correction        initial_error=True, corrected=True

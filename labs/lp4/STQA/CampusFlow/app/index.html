@@ -1,0 +1,680 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFlow | Student Registration</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+        :root {
+            --navy: #203b32;
+            --blue: #527b61;
+            --ink: #26352e;
+            --muted: #78877e;
+            --line: #dce5dc;
+            --red: #b94d49;
+            --green: #347b59;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'DM Sans', Arial, sans-serif;
+            background: #f3f1e9;
+            color: var(--ink);
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: minmax(320px, 0.9fr) minmax(480px, 1.1fr);
+            padding: 28px;
+            gap: 28px;
+        }
+
+        .visual-panel {
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #f8f6ef;
+            background: linear-gradient(155deg, #203b32 0%, #315b48 58%, #527b61 100%);
+            border-radius: 28px;
+            overflow: hidden;
+            position: relative;
+            isolation: isolate;
+        }
+
+        .visual-panel::before,
+        .visual-panel::after {
+            content: '';
+            position: absolute;
+            z-index: -1;
+            border: 1px solid #ffffff24;
+            border-radius: 50%;
+        }
+
+        .visual-panel::before {
+            width: 440px;
+            height: 440px;
+            right: -190px;
+            top: 12%;
+        }
+
+        .visual-panel::after {
+            width: 300px;
+            height: 300px;
+            right: -120px;
+            top: 23%;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .brand-mark {
+            width: 44px;
+            height: 44px;
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            background: #e4cda3;
+            color: #294538;
+            font-size: 23px;
+            box-shadow: 0 8px 20px #142a2040;
+        }
+
+        .hero {
+            max-width: 500px;
+            margin: 60px 0;
+        }
+
+        .eyebrow {
+            color: #d8c49e;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 4vw, 58px);
+            line-height: 1.12;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 600;
+            margin: 20px 0;
+            letter-spacing: -1.2px;
+        }
+
+        .hero h1 span {
+            color: #e5cda1;
+        }
+
+        .hero p {
+            color: #d2ded5;
+            line-height: 1.9;
+            font-size: 14px;
+            max-width: 390px;
+        }
+
+        .feature-list {
+            display: grid;
+            gap: 15px;
+            margin-top: 36px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: #e7eee8;
+            font-size: 13px;
+        }
+
+        .feature-icon {
+            width: 31px;
+            height: 31px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #ffffff18;
+            color: #e5cda1;
+            border: 1px solid #ffffff24;
+        }
+
+        .panel-footer {
+            color: #c0d0c4;
+            font-size: 10px;
+            letter-spacing: 1.8px;
+        }
+
+        .form-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 24px;
+        }
+
+        .form-wrap {
+            width: min(100%, 520px);
+        }
+
+        .topline {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+        }
+
+        .card {
+            background: #fffefa;
+            border: 1px solid #e8e6dc;
+            border-radius: 25px;
+            padding: 38px;
+            box-shadow: 0 20px 55px #344b3912;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 8px 13px;
+            background: #edf2e9;
+            color: #45694f;
+            border-radius: 5px;
+            font-size: 10px;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+        }
+
+        .card-heading h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 31px;
+            font-weight: 600;
+            margin: 18px 0 8px;
+            color: #263d31;
+        }
+
+        .card-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .field {
+            margin-top: 18px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #46574b;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap input {
+            width: 100%;
+            height: 49px;
+            padding: 0 14px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            outline: none;
+            background: #fbfcf8;
+            color: var(--ink);
+            font-size: 13px;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+
+        .input-wrap input:focus {
+            border-color: #668b70;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px #668b7018;
+        }
+
+        .input-wrap input.invalid {
+            border-color: #cf7771;
+        }
+
+        .input-wrap input.valid {
+            border-color: #70a486;
+        }
+
+        .input-wrap input::placeholder {
+            color: #a8b1a8;
+        }
+
+        .field-error {
+            min-height: 16px;
+            margin-top: 5px;
+            color: var(--red);
+            font-size: 11px;
+        }
+
+        .password-input {
+            padding-right: 75px !important;
+        }
+
+        .toggle-pass {
+            position: absolute;
+            right: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #527b61;
+            font-size: 10px;
+            letter-spacing: 0.8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .strength {
+            display: flex;
+            gap: 5px;
+            margin-top: 9px;
+        }
+
+        .strength span {
+            height: 4px;
+            flex: 1;
+            border-radius: 5px;
+            background: #e7ebe4;
+        }
+
+        .strength-label {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 7px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 11px;
+            margin-top: 24px;
+        }
+
+        .btn {
+            height: 48px;
+            border-radius: 9px;
+            border: none;
+            padding: 0 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary {
+            flex: 1;
+            color: #fffefa;
+            background: #315b48;
+            box-shadow: 0 8px 18px #315b4826;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: #244735;
+            box-shadow: 0 10px 22px #315b4838;
+        }
+
+        .btn-secondary {
+            background: #efefe7;
+            color: #5c695f;
+        }
+
+        .btn-secondary:hover {
+            background: #e4e7dc;
+        }
+
+        .notice {
+            display: none;
+            margin-top: 18px;
+            padding: 13px;
+            border-radius: 9px;
+            font-size: 12px;
+        }
+
+        .notice.success {
+            display: block;
+            background: #edf6ee;
+            color: #286342;
+            border: 1px solid #d2e8d6;
+        }
+
+        .notice.error-summary {
+            display: block;
+            background: #fbefed;
+            color: #a44340;
+            border: 1px solid #efd5d1;
+        }
+
+        .card-bottom {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #ecece4;
+            text-align: center;
+            color: #929d92;
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 900px) {
+            .page {
+                grid-template-columns: 1fr;
+                padding: 18px;
+                gap: 18px;
+            }
+
+            .visual-panel {
+                min-height: 330px;
+                padding: 32px;
+            }
+
+            .hero {
+                margin: 38px 0;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .panel-footer {
+                display: none;
+            }
+
+            .form-panel {
+                padding: 20px 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page {
+                padding: 10px;
+                gap: 10px;
+            }
+
+            .visual-panel {
+                min-height: 270px;
+                padding: 25px;
+                border-radius: 20px;
+            }
+
+            .hero {
+                margin: 28px 0;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero p {
+                font-size: 13px;
+            }
+
+            .feature-list {
+                gap: 10px;
+                margin-top: 23px;
+            }
+
+            .feature {
+                font-size: 12px;
+            }
+
+            .card {
+                padding: 25px 20px;
+                border-radius: 19px;
+            }
+
+            .card-heading h2 {
+                font-size: 27px;
+            }
+
+            .topline {
+                font-size: 9px;
+            }
+
+            .actions {
+                flex-direction: column-reverse;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page">
+        <!-- LEFT SIDE -->
+        <section class="visual-panel">
+            <div class="brand">
+                <div class="brand-mark">✦</div>
+                CampusFlow
+            </div>
+            <div class="hero">
+                <div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
+                <h1>Make your<br>student journey<br><span>count.</span></h1>
+                <p>A simple, secure and seamless way to create your student profile. Register once and get ready for
+                    what comes next.</p>
+                <div class="feature-list">
+                    <div class="feature"><span class="feature-icon">✓</span> Quick registration</div>
+                    <div class="feature"><span class="feature-icon">⌁</span> Secure credentials</div>
+                    <div class="feature"><span class="feature-icon">◎</span> Instant validation</div>
+                    <div class="feature"><span class="feature-icon">↗</span> Responsive experience</div>
+                </div>
+            </div>
+            <div class="panel-footer">CAMPUSFLOW · STUDENT REGISTRATION PORTAL</div>
+        </section>
+        <!-- RIGHT SIDE -->
+        <section class="form-panel">
+            <div class="form-wrap">
+                <div class="topline">
+                    <span>STUDENT PORTAL / CREATE ACCOUNT</span>
+                    <span>▣ Secure form</span>
+                </div>
+                <div class="card">
+                    <div class="card-heading">
+                        <span class="tag">✦ NEW STUDENT</span>
+                        <h2>Create your account</h2>
+                        <p>Enter your details below to complete your registration.</p>
+                    </div>
+                    <form id="regForm" novalidate>
+                        <!-- NAME -->
+                        <div class="field">
+                            <label for="name">Full name</label>
+                            <div class="input-wrap">
+                                <input type="text" id="name" placeholder="e.g. Rahul Patil" autocomplete="name">
+                            </div>
+                            <div class="field-error" id="nameError"></div>
+                        </div>
+                        <!-- EMAIL -->
+                        <div class="field">
+                            <label for="email">Email address</label>
+                            <div class="input-wrap">
+                                <input type="text" id="email" placeholder="you@example.com" autocomplete="email">
+                            </div>
+                            <div class="field-error" id="emailError"></div>
+                        </div>
+                        <!-- AGE -->
+                        <div class="field">
+                            <label for="age">Age (1-100 years)</label>
+                            <div class="input-wrap">
+                                <input type="number" id="age" min="1" max="100" step="1" placeholder="Enter your age">
+                            </div>
+                            <div class="field-error" id="ageError"></div>
+                        </div>
+                        <!-- PASSWORD -->
+                        <div class="field">
+                            <label for="password">Create password</label>
+                            <div class="input-wrap">
+                                <input class="password-input" type="password" id="password"
+                                    placeholder="Minimum 8 characters" autocomplete="new-password">
+                                <button type="button" class="toggle-pass" id="togglePassword">SHOW</button>
+                            </div>
+                            <div class="strength">
+                                <span id="strength1"></span>
+                                <span id="strength2"></span>
+                                <span id="strength3"></span>
+                                <span id="strength4"></span>
+                            </div>
+                            <div class="strength-label" id="strengthLabel">Password strength: not entered</div>
+                            <div class="field-error" id="passwordError"></div>
+                        </div>
+                        <!-- BUTTONS -->
+                        <div class="actions">
+                            <button type="submit" id="submitBtn" class="btn btn-primary">Create account →</button>
+                            <button type="button" id="resetBtn" class="btn btn-secondary">Reset</button>
+                        </div>
+                        <!-- SUCCESS / ERROR -->
+                        <div class="notice" id="successMsg" role="status" aria-live="polite"></div>
+                    </form>
+                    <div class="card-bottom">
+                        By registering, you confirm that the details provided are accurate.
+                        <br><br>
+                        <strong>CampusFlow</strong> · Student Registration System
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        const $ = id => document.getElementById(id);
+        const form = $('regForm');
+        const fields = ['name', 'email', 'age', 'password'];
+
+        function setError(id, message) {
+            $(id + 'Error').textContent = message;
+            $(id).classList.toggle('invalid', Boolean(message));
+            $(id).classList.toggle('valid', !message && $(id).value.trim() !== '');
+        }
+
+        function validateEmail(value) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+        }
+
+        function validateField(id) {
+            const value = $(id).value.trim();
+            let message = '';
+            if (id === 'name') {
+                if (!value) message = 'Full name is required.';
+                else if (!/^[\p{L}][\p{L}\s.'-]{1,59}$/u.test(value)) message = 'Enter a valid name with at least 2 characters.';
+            }
+            if (id === 'email') {
+                if (!validateEmail(value)) message = 'Enter a valid email address.';
+            }
+            if (id === 'age') {
+                const age = Number(value);
+                if (!value || !Number.isInteger(age) || age < 1 || age > 100) {
+                    message = 'Age must be a whole number between 1 and 100.';
+                }
+            }
+            if (id === 'password') {
+                if ($(id).value.length < 8) message = 'Password must contain at least 8 characters.';
+            }
+            setError(id, message);
+            return message === '';
+        }
+
+        function updateStrength() {
+            const password = $('password').value;
+            let score = 0;
+            if (password.length >= 8) score++;
+            if (/[A-Z]/.test(password) && /[a-z]/.test(password)) score++;
+            if (/\d/.test(password)) score++;
+            if (/[^A-Za-z0-9]/.test(password)) score++;
+            const labels = ['Not entered', 'Weak', 'Fair', 'Good', 'Strong'];
+            for (let i = 1; i <= 4; i++) {
+                const bar = $('strength' + i);
+                if (i <= score) {
+                    if (score < 2) bar.style.background = '#e16b78';
+                    else if (score < 4) bar.style.background = '#e4b34f';
+                    else bar.style.background = '#36a77a';
+                } else {
+                    bar.style.background = '#e9edf4';
+                }
+            }
+            $('strengthLabel').textContent = 'Password strength: ' + (password ? labels[score] : labels[0]);
+        }
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            $('successMsg').className = 'notice';
+            $('successMsg').textContent = '';
+            const valid = fields.map(validateField).every(Boolean);
+            if (!valid) {
+                $('successMsg').className = 'notice error-summary';
+                $('successMsg').textContent = 'Please correct the highlighted fields and try again.';
+                const firstInvalid = fields.find(id => $(id + 'Error').textContent);
+                if (firstInvalid) $(firstInvalid).focus();
+                return;
+            }
+            $('successMsg').className = 'notice success';
+            $('successMsg').textContent = 'Registration successful! Welcome, ' + $('name').value.trim() + '. Your details passed validation.';
+        });
+
+        fields.forEach(id => {
+            $(id).addEventListener('blur', () => validateField(id));
+            $(id).addEventListener('input', () => {
+                if ($(id + 'Error').textContent) validateField(id);
+                $('successMsg').className = 'notice';
+                $('successMsg').textContent = '';
+                if (id === 'password') updateStrength();
+            });
+        });
+
+        $('togglePassword').addEventListener('click', function () {
+            const input = $('password');
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            this.textContent = show ? 'HIDE' : 'SHOW';
+            this.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        });
+
+        $('password').addEventListener('input', updateStrength);
+
+        $('resetBtn').addEventListener('click', function () {
+            form.reset();
+            fields.forEach(id => {
+                $(id + 'Error').textContent = '';
+                $(id).classList.remove('invalid', 'valid');
+            });
+            $('successMsg').className = 'notice';
+            $('successMsg').textContent = '';
+            $('password').type = 'password';
+            $('togglePassword').textContent = 'SHOW';
+            $('togglePassword').setAttribute('aria-label', 'Show password');
+            updateStrength();
+        });
+
+        updateStrength();
+    </script>
+</body>
+
+</html>
+
